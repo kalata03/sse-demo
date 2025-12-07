@@ -1,0 +1,49 @@
+<div class="demo-container">
+  <div class="header">
+    <h2>SSE Real-Time Demo</h2>
+    <span class="tab-badge">{{ tabId }}</span>
+    @if (connectionStatus(); as status) {
+      <span class="status-badge" 
+            [class.connected]="status.status === ConnectionStatus.CONNECTED"
+            [class.connecting]="status.status === ConnectionStatus.CONNECTING"
+            [class.error]="status.status === ConnectionStatus.ERROR">
+        {{ status.status }}
+      </span>
+    }
+  </div>
+
+  <button (click)="changeStatus()" class="btn-change">
+    🔄 Change Status
+  </button>
+
+  @if (notification()) {
+    <div class="notification-card"
+         [class.operational]="notification()!.status === AircraftStatus.Operational"
+         [class.maintenance]="notification()!.status === AircraftStatus.Maintenance"
+         [class.grounded]="notification()!.status === AircraftStatus.Grounded">
+      
+      <div class="status-header">
+        <span class="status-icon">
+          {{ notification()!.status === AircraftStatus.Operational ? '✈️' : 
+             notification()!.status === AircraftStatus.Maintenance ? '🔧' : '⚠️' }}
+        </span>
+        <h3>{{ notification()!.status }}</h3>
+      </div>
+      
+      <div class="notification-body">
+        <p class="message">🔔 {{ notification()!.message }}</p>
+        <div class="meta">
+          <span class="time">{{ notification()!.timestamp | date:'medium' }}</span>
+          <span class="trigger" 
+                [class.from-me]="notification()!.triggeredBy === tabId">
+            {{ notification()!.triggeredBy === tabId ? '📤 You' : '📥 ' + notification()!.triggeredBy }}
+          </span>
+        </div>
+      </div>
+    </div>
+  } @else {
+    <div class="waiting">
+      <p>Waiting for status updates...</p>
+    </div>
+  }
+</div>
