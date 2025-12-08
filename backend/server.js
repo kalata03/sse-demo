@@ -21,14 +21,13 @@ app.get("/events", (req, res) => {
 app.post("/change", (req, res) => {
   const { triggeredBy } = req.body;
   
-  // ← Get next status from server
   const newStatus = getNextStatus();
   
   const event = {
     message: `Aircraft status changed to ${newStatus}`,
     timestamp: new Date().toISOString(),
     triggeredBy: triggeredBy || 'Unknown',
-    status: newStatus  // ← Add status field
+    status: newStatus 
   };
 
   sendEvent(event);
@@ -39,4 +38,4 @@ app.post("/change", (req, res) => {
   });
 });
 
-app.listen(3000, () => console.log("🚀 Backend running on port 3000"));
+app.listen(3000, () => console.log("Backend running on port 3000"));
