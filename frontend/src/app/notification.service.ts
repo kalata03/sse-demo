@@ -1,5 +1,4 @@
 import { Injectable, signal } from '@angular/core';
-import { Observable, shareReplay, BehaviorSubject } from 'rxjs';
 import { Notification, ConnectionStatus, SseConnectionState } from './models/notification.model';
 
 /**
@@ -34,7 +33,7 @@ export class NotificationService {
     this.eventSource.onmessage = (event) => {
       try {
         const data = JSON.parse(event.data) as Notification;
-        this.notification.set(data); // ✅ Update signal directly
+        this.notification.set(data); // Update signal directly
       } catch (error) {
         console.error('Failed to parse SSE event data:', error);
         this.connectionStatus.set({

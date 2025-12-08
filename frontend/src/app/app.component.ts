@@ -35,8 +35,8 @@ export class AppComponent implements OnInit, OnDestroy {
     this.http.post('http://localhost:3000/change', { 
       triggeredBy: this.tabId
     }).subscribe({
-      next: () => console.log('✅ Status change triggered'),
-      error: (err) => console.error('❌ Failed to change status:', err)
+      next: () => console.log('Status change triggered'),
+      error: (err) => console.error('Failed to change status:', err)
     });
   }
 }
